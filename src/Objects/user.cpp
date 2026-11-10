@@ -21,8 +21,8 @@ void User::unblock() {
 	cnt_failed_attempts = 0;
 }
 
-void User::setPINhash(std::string pin_in_hash) {
-	pin_in_hash = std::move(pin_in_hash); 
+void User::setPINhash(std::string new_hash) {
+	pin_in_hash = std::move(new_hash); 
 }
 
 std::string User::maskedCard() const {
