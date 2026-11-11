@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(atm LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -11,9 +11,19 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+find_package(libpqxx CONFIG REQUIRED)
+
 add_library(atm_core STATIC
-    src/Objects/user.cpp
+    src/obj/user.cpp
     src/hashing/SHA256.cpp
     src/hashing/PINtohash.cpp
+    src/finstmach/atmstates.cpp
+    src/db/storage.cpp
 )
+
 target_include_directories(atm_core PUBLIC src)
+target_link_libraries(atm_core PUBLIC libpqxx::pqxx)
+
+add_executable(atm src/main.cpp)
+target_link_libraries(atm PRIVATE atm_core)
+target_compile_definitions(atm PRIVATE ATM_SCHEMA_PATH="${CMAKE_SOURCE_DIR}/sql/create_tables.sql")

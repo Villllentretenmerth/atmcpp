@@ -1,5 +1,7 @@
-#include "atmstates.h"
+#include "finstmach/atmstates.h"
 #include <map>
+#include <stdexcept>
+#include <string>
 
 const Atmstmach::Conversions& Atmstmach::conversions(){
     static const Conversions table = {
@@ -14,4 +16,42 @@ const Atmstmach::Conversions& Atmstmach::conversions(){
         {{States::Admin, Events::Admin_logout}, States::Main_menu}
     };
     return table; 
+}
+
+bool Atmstmach::can_converse(Events event) const {
+    return (conversions().count({state, event}) != 0);
+}
+
+void Atmstmach::converse(Events event){
+    const auto object = conversions().find({state, event});
+    if (object == conversions().end()){
+        throw std::logic_error("Невозможно выполнить из состояния " + toString(event) + "событие " + toString(state));
+    }
+    state = object->second;
+}
+
+std::string toString(States state){
+    switch (state){
+    case States::Main_menu: return "ожидание карты";
+    case States::Card_inserted: return "ввод PIN-кода";
+    case States::Card_blocked: return "карта заблокирована";
+    case States::User_authentificated: return "пользователь авторизован";
+    case States::Admin: return "режим администратора";
+    default:
+        return "";
+    }
+}
+
+std::string toString(Events event){
+    switch (event){
+    case Events::Admin_login: return "администратор вошел";
+    case Events::Admin_logout: return "администратор вышел";
+    case Events::Attempts_over: return "попытки входа кончились";
+    case Events::Eject_card: return "изьять карту";
+    case Events::Insert_card: return "карта вставлена";
+    case Events::PIN_correct: return "PIN корректен";
+    case Events::PIN_incorrect: return "PIN некорректен";
+    default:
+        return "";
+    }
 }

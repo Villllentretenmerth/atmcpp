@@ -1,5 +1,5 @@
-#include "PINtohash.h"
-#include "SHA256.h"
+#include "hashing/PINtohash.h"
+#include "hashing/SHA256.h"
 #include <random>
 #include <vector>
 

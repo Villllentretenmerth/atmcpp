@@ -1,4 +1,4 @@
-#include "Sha256.h"
+#include "hashing/SHA256.h"
 
 #include <cstdint>
 #include <cstring>
