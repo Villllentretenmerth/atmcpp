@@ -10,6 +10,8 @@ struct PINCheck{
     int attempts_left;
 };
 
-class AuthRules{
+enum class changePIN {Accepted, WrongOldPIN, InvalidNewPIN};
 
+class AuthRules{
+    
 };
