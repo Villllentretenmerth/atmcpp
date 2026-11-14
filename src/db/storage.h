@@ -1,8 +1,11 @@
 #pragma once
 #include <string>
+#include <vector>
 #include <pqxx/pqxx>
 #include <optional>
 #include "obj/user.h"
+#include "obj/account.h"
+#include "obj/operation.h"
 
 class Storage {
     pqxx::connection conn;
@@ -18,5 +21,11 @@ public:
     void saveSecurityState(const User& user);
     void updatePINhash(const std::string& pin_hash, long long id);
 
+    long long createAccount(long long uid);
+    std::vector<Account> AccountOfUser(long long uid);
+    std::optional<Account> findAccount(long long acc_id);
+    void deposit(long long acc_id, long long amount);
+    bool withdraw(long long acc_id, long long amount);
+    std::vector<Operation_log> history(long long acc_id, int limit);
 };
 

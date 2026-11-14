@@ -5,7 +5,7 @@
 
 enum class OperationType {Withdraw, Deposit};
 
-std::string to_db_str(OperationType type){
+inline std::string to_db_str(OperationType type){
     if (type == OperationType::Withdraw){
         return "withdraw";
     }
@@ -17,13 +17,13 @@ std::string to_db_str(OperationType type){
     }
 }
 
-OperationType operationTypeFromDb(const std::string& s) {
+inline OperationType operationTypeFromDb(const std::string& s) {
     if (s == "deposit") return OperationType::Deposit;
     if (s == "withdraw") return OperationType::Withdraw;
     throw std::invalid_argument("Неизвестная операция: "+ s);
 }
 
-std::string display_type(OperationType type){
+inline std::string display_type(OperationType type){
     if (type == OperationType::Withdraw){
         return "Снятие";
     }
