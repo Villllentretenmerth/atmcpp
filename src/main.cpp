@@ -64,6 +64,15 @@ int main() {
             std::cout << "  " << op.createdAt << "  " << display_type(op.type)
                       << "  " << op.amount << "\n";
         }
+
+        if (!db.AdminPassHash()) {
+            db.setAdminPass(hasher.hash("admin"));
+            std::cout << "Задан пароль администратора по умолчанию\n";
+        }
+        std::string admin_hash = *db.AdminPassHash();
+        std::cout << "[" << admin_hash << "] длина " << admin_hash.size() << "\n";
+        std::cout << "Пароль admin: " << hasher.verify("admin", admin_hash) << "\n";  
+        std::cout << "Пароль qwerty: " << hasher.verify("qwerty", admin_hash) << "\n";
     } catch (const std::exception& e) {
         std::cout << "Ошибка: " << e.what() << "\n";
         return 1;

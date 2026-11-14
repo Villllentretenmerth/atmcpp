@@ -155,3 +155,21 @@ std::vector<Operation_log> Storage::history(long long acc_id, int limit){
 
     return opers;
 }
+
+std::optional<std::string> Storage::AdminPassHash(){
+    pqxx::read_transaction tx(conn);
+    pqxx::result res = tx.exec(
+        "select password_hash from admin where id = 1"
+    );
+    if (res.empty()) return std::nullopt;
+    return res[0]["password_hash"].as<std::string>();
+}
+
+void Storage::setAdminPass(const std::string& hash){
+    pqxx::work tx(conn);
+    pqxx::result res = tx.exec(
+        "insert into admin(id, password_hash) values (1, $1) on conflict (id) do update set password_hash = excluded.password_hash",
+        pqxx::params{hash}
+    );
+    tx.commit();
+}

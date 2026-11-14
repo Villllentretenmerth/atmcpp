@@ -44,6 +44,7 @@ bool Pinhasher::verify(const std::string& pin, const std::string &saved){
             cur += c;
         }
     }
+    part.push_back(cur);
 
     if (part.size() != 4 || part[0] != "sha256") return false;
 

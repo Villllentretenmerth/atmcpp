@@ -27,5 +27,8 @@ public:
     void deposit(long long acc_id, long long amount);
     bool withdraw(long long acc_id, long long amount);
     std::vector<Operation_log> history(long long acc_id, int limit);
+    
+    std::optional<std::string> AdminPassHash();
+    void setAdminPass(const std::string& hash);
 };
 
