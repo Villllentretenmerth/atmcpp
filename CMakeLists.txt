@@ -19,6 +19,7 @@ add_library(atm_core STATIC
     src/hashing/PINtohash.cpp
     src/finstmach/atmstates.cpp
     src/db/storage.cpp
+    src/bank_rules/auth_rules.cpp
 )
 
 target_include_directories(atm_core PUBLIC src)

@@ -30,7 +30,7 @@ void Atmstmach::converse(Events event){
     state = object->second;
 }
 
-std::string toString(States state){
+std::string Atmstmach::toString(States state){
     switch (state){
     case States::Main_menu: return "ожидание карты";
     case States::Card_inserted: return "ввод PIN-кода";
@@ -42,7 +42,7 @@ std::string toString(States state){
     }
 }
 
-std::string toString(Events event){
+std::string Atmstmach::toString(Events event){
     switch (event){
     case Events::Admin_login: return "администратор вошел";
     case Events::Admin_logout: return "администратор вышел";

@@ -1,3 +1,4 @@
+#pragma once
 #include "finstmach/atmstates.h"
 #include "obj/user.h"
 #include <optional>

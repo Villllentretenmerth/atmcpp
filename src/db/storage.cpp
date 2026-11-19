@@ -57,6 +57,15 @@ std::optional<User> Storage::findUserbyCard(const std::string& card_number){
     return userFromRow(res[0]);
 }
 
+std::vector<User> Storage::findAllUsers() {
+    pqxx::read_transaction tx(conn);
+    std::vector<User> users;
+    for (const auto& row : tx.exec("select * from users order by id")) {
+        users.push_back(userFromRow(row));
+    }
+    return users;
+}
+
 void Storage::saveSecurityState(const User& user){
     pqxx::work tx(conn);
     pqxx::result res = tx.exec(

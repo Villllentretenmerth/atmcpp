@@ -6,8 +6,12 @@
 #include "obj/user.h"
 #include "obj/account.h"
 #include "obj/operation.h"
+#include "bank_rules/bank_rules.h"
 
-class Storage {
+class Storage : public IUserRules,
+                public IAccountRules,
+                public IAdminRules,
+                public IOperationRules {
     pqxx::connection conn;
 public:
     Storage(const std::string& connectionUrl);
@@ -17,7 +21,7 @@ public:
     long long createUser(const std::string& card_number, const std::string& full_name, const std::string& pin_hash);
     std::optional<User> findUserbyId(long long id);
     std::optional<User> findUserbyCard(const std::string& card_number);
-
+    std::vector<User> findAllUsers();
     void saveSecurityState(const User& user);
     void updatePINhash(const std::string& pin_hash, long long id);
 

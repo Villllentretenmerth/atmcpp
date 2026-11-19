@@ -32,15 +32,14 @@ std::string Pinhasher::hash(const std::string& pin) const {
     return "sha256|"+ std::to_string(iter) + "|" + salt + "|" + compute(salt, pin, iter);  
 }
 
-bool Pinhasher::verify(const std::string& pin, const std::string &saved){
+bool Pinhasher::verify(const std::string& pin, const std::string& saved) const {
     std::vector<std::string> part;
     std::string cur;
-    for (char c : saved){
-        if (c == '|'){
+    for (char c : saved) {
+        if (c == '|') {
             part.push_back(cur);
             cur.clear();
-        }
-        else{
+        } else {
             cur += c;
         }
     }
@@ -49,10 +48,9 @@ bool Pinhasher::verify(const std::string& pin, const std::string &saved){
     if (part.size() != 4 || part[0] != "sha256") return false;
 
     int saved_iters = 0;
-    try{
+    try {
         saved_iters = std::stoi(part[1]);
-    }
-    catch (const std::exception&){
+    } catch (const std::exception&) {
         return false;
     }
     if (saved_iters < 1 || saved_iters > 10000000) return false;
@@ -63,7 +61,7 @@ bool Pinhasher::verify(const std::string& pin, const std::string &saved){
 
     if (predict.size() != expect.size()) return false;
     unsigned char diff = 0;
-    for (int i = 0; i < predict.size(); i++){
+    for (size_t i = 0; i < predict.size(); i++) {
         diff |= static_cast<unsigned char>(expect[i] ^ predict[i]);
     }
     return diff == 0;
