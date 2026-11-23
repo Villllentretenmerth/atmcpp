@@ -25,7 +25,7 @@ bool Atmstmach::can_converse(Events event) const {
 void Atmstmach::converse(Events event){
     const auto object = conversions().find({state, event});
     if (object == conversions().end()){
-        throw std::logic_error("Невозможно выполнить из состояния " + toString(event) + "событие " + toString(state));
+        throw std::logic_error("Невозможно выполнить из состояния " + toString(event) + "событие " + toString(state) + "\n");
     }
     state = object->second;
 }

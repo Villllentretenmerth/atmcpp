@@ -20,6 +20,8 @@ add_library(atm_core STATIC
     src/finstmach/atmstates.cpp
     src/db/storage.cpp
     src/bank_rules/auth_rules.cpp
+    src/bank_rules/bank_service.cpp
+    src/bank_rules/admin_service.cpp
 )
 
 target_include_directories(atm_core PUBLIC src)

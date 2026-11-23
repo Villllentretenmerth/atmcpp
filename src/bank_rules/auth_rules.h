@@ -22,7 +22,7 @@ class AuthRules{
     Session& session;
 
 public:
-    AuthRules::AuthRules(IUserRules& users, IAdminRules& admin, const IPinHasher& hasher, Session& session)
+    AuthRules(IUserRules& users, IAdminRules& admin, const IPinHasher& hasher, Session& session)
     : users(users), admin(admin), hasher(hasher), session(session) {}
 
     InsCardRes insertCard(const std::string& card_num);
