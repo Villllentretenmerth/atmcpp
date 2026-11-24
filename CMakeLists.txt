@@ -12,6 +12,7 @@ else()
 endif()
 
 find_package(libpqxx CONFIG REQUIRED)
+find_package(GTest CONFIG REQUIRED)
 
 add_library(atm_core STATIC
     src/obj/user.cpp
@@ -30,3 +31,16 @@ target_link_libraries(atm_core PUBLIC libpqxx::pqxx)
 add_executable(atm src/main.cpp)
 target_link_libraries(atm PRIVATE atm_core)
 target_compile_definitions(atm PRIVATE ATM_SCHEMA_PATH="${CMAKE_SOURCE_DIR}/sql/create_tables.sql")
+
+enable_testing()
+
+add_executable(atm_tests
+    tests/user_test.cpp
+    tests/fsm_test.cpp
+    tests/hashing_test.cpp
+    tests/bank_service_test.cpp
+)
+
+target_link_libraries(atm_tests PRIVATE atm_core GTest::gtest GTest::gtest_main)
+
+add_test(NAME atm_tests COMMAND atm_tests)
