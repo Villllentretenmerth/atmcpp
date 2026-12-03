@@ -11,6 +11,8 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+option(BUILD_GUI "Build Qt Widgets GUI target (atm_gui)" ON)
+
 find_package(libpqxx CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 
@@ -31,6 +33,25 @@ target_link_libraries(atm_core PUBLIC libpqxx::pqxx)
 add_executable(atm src/main.cpp)
 target_link_libraries(atm PRIVATE atm_core)
 target_compile_definitions(atm PRIVATE ATM_SCHEMA_PATH="${CMAKE_SOURCE_DIR}/sql/create_tables.sql")
+
+if(BUILD_GUI)
+    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
+    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+
+    add_executable(atm_gui
+        src/gui/main_gui.cpp
+        src/gui/atm_window.h
+        src/gui/atm_window.cpp
+    )
+
+    set_target_properties(atm_gui PROPERTIES
+        AUTOMOC ON
+        WIN32_EXECUTABLE OFF
+    )
+
+    target_link_libraries(atm_gui PRIVATE atm_core Qt${QT_VERSION_MAJOR}::Widgets)
+    target_compile_definitions(atm_gui PRIVATE ATM_SCHEMA_PATH="${CMAKE_SOURCE_DIR}/sql/create_tables.sql")
+endif()
 
 enable_testing()
 
